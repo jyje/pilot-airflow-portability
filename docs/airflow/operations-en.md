@@ -2,7 +2,7 @@
 
 [English](operations-en.md) / [한국어](operations-ko.md) / [Executor behavior](executors-en.md)
 
-See the [plan](../PLAN-en.md) for the verification scope and completion record,
+See the [plan](../../PLAN-en.md) for the verification scope and completion record,
 and the [results](results-en.md) for live verification evidence.
 
 ## Experiment pass criteria
@@ -26,9 +26,9 @@ Use one DAG, `pilot_portability`, and one input, `items=10000` and `shards=1`.
 The DAG sums the squares of the integers from 0 to 9,999. Its final XCom must
 equal `333283335000`. The Typer script submits one run to one Airflow endpoint,
 waits for a terminal state, checks the final value, and records the run ID.
-See the [verification matrix](../README-en.md#verification-matrix) for all four experiments.
+See the [verification matrix](../../README-en.md#verification-matrix) for all four experiments.
 
-Use the same DAG from [`src/dags/`](../src/dags/) in each environment. The local image embeds the DAG. kind uses the official `apache/airflow:3.4.0` image and mounts the baseline source from a ConfigMap. For the existing external Airflow instance, record its installed version.
+Use the same DAG from [`src/engines/airflow/`](../../src/engines/airflow/) in each environment. The local image embeds the DAG. kind uses the official `apache/airflow:3.4.0` image and mounts the baseline source from a ConfigMap. For the existing external Airflow instance, record its installed version.
 
 Use a Python 3.13 uv environment from `src/` for the script and notebook.
 Keep API URLs and bearer tokens in process variables or an ignored repository
@@ -106,8 +106,8 @@ Chrome. Use `inspect` to verify a run that already exists.
 
 For the task-container scenario, build the Airflow image tagged
 `pilot-airflow-portability:3.4.0-docker-tasks` with the same Dockerfile, then use
-[`deploy/local/run-docker-task.sh`](../deploy/local/run-docker-task.sh).
-It serves Airflow on loopback port 8086. The [baseline DAG](../src/dags/portability.py)
+[`deploy/local/run-docker-task.sh`](../../deploy/local/run-docker-task.sh).
+It serves Airflow on loopback port 8086. The [baseline DAG](../../src/engines/airflow/portability.py)
 uses `DockerOperator(@task.docker)` for `partition`, each mapped `sum_squares`,
 and `total` when `PILOT_DOCKER_TASK_IMAGE` is set. The launcher supplies
 `python:3.13-slim` by default. Each task passes its result through XCom and
@@ -137,14 +137,14 @@ The reconciliation loop uses `DockerOperator` for its workload tasks. Airflow's
 loop gate runs the predicate in a temporary container and handles the iteration
 decision. The TypeScript, Go, and JVM task runtimes use their existing Airflow
 coordinator protocol through a loopback relay owned by the process that Airflow
-started. The [E02 launcher](../deploy/local/sdk-runtime.py) manages the workload
+started. The [E02 launcher](../../deploy/local/sdk-runtime.py) manages the workload
 containers in the E02 service's network namespace.
 The YAML chain uses `DockerOperator` for its Bash and Python commands in E02.
 Record both the API results and Docker lifecycle events for each run.
 
 ## Optional kind reproduction with Helm
 
-Create a dedicated kind cluster. Use the [Kubernetes installer](../deploy/kubernetes/install.sh)
+Create a dedicated kind cluster. Use the [Kubernetes installer](../../deploy/kubernetes/install.sh)
 to install chart `1.22.0` with `KubernetesExecutor`. The installer creates the
 baseline DAG ConfigMap and mounts `portability.py` as a single file in the DAG
 processor and task Pods. Mounting the entire ConfigMap directory causes
@@ -199,7 +199,7 @@ See [kind verification](https://github.com/jyje/pilot-airflow-portability/issues
 E03 uses the existing deployment. The public API can submit runs for registered
 DAGs. The existing git-sync source provides `pilot_portability`. The
 `pilot-e03-dags` ConfigMap provides `reconcile.py`, `settlement.min.mjs` and
-`chain.yaml`. The [E03 Helm values overlay](../deploy/kubernetes/e03-values.yaml)
+`chain.yaml`. The [E03 Helm values overlay](../../deploy/kubernetes/e03-values.yaml)
 mounts these files in the DAG processor and Kubernetes task Pods and connects
 the Node.js, Go and JVM runtimes staged on the existing logs volume. The cluster
 repository now manages the Helm values and ConfigMap through Argo CD.
@@ -241,7 +241,7 @@ commit. The run took 54.84 s and returned `333283335000`.
 
 ## Compare results in Jupyter
 
-Open the [comparison notebook](../src/notebooks/01-compare-airflow.ipynb) and
+Open the [comparison notebook](../../src/notebooks/01-compare-airflow.ipynb) and
 supply the three recorded baseline run IDs. Set them in the notebook or export
 `PILOT_LOCAL_RUN_ID` (E01), `PILOT_DOCKER_RUN_ID` (E02), and
 `PILOT_KUBERNETES_RUN_ID` (E03) before starting Jupyter. Query the existing
@@ -319,7 +319,7 @@ See the [local verification results](results-en.md#additional-local-workflow-ver
 
 ### Mixed-language chain
 
-One run of [`pilot_mixed_language_chain`](../src/dags/mixed/chain.yaml)
+One run of [`pilot_mixed_language_chain`](../../src/engines/airflow/mixed/chain.yaml)
 passes a string through the language stages in order.
 The initial XCom is `start`. Python emits `start-python`, TypeScript emits
 `start-python-typescript`, and each later stage appends its own suffix.
@@ -370,7 +370,7 @@ with all successful task instances on their first attempt.
 
 From `src/`, set `PILOT_WORKFLOW_RUNS` to the absolute path of the
 [run manifest](data/workflow-five-runs.jsonl), then open the
-[comparison notebook](../src/notebooks/02-compare-workflows.ipynb).
+[comparison notebook](../../src/notebooks/02-compare-workflows.ipynb).
 Use the URL and token for each environment. An E01 workflow running on a
 separate endpoint accepts the matching `AIRFLOW_LOCAL_<CASE>_URL` and
 `AIRFLOW_LOCAL_<CASE>_TOKEN` variables. The notebook checks the task outcomes

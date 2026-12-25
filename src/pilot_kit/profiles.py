@@ -16,7 +16,7 @@ import httpx
 
 from pilot_kit import airflow_api, workflows
 
-SOURCE = Path(__file__).resolve().parents[1] / "dags"
+SOURCE = Path(__file__).resolve().parents[1] / "engines" / "airflow"
 IMAGE_DAGS = "/opt/airflow/pilot-dags"
 
 

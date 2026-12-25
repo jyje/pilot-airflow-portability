@@ -45,7 +45,7 @@ Jupyter 판정은 **통과**였습니다. 세 환경 모두 DAG와
 | E03 | `pilot-e03-current-baseline-20261126` | 54.844초 |
 
 각 소요 시간은 단일 실행의 관측값입니다.
-[비교 노트북](../src/notebooks/01-compare-airflow.ipynb)
+[비교 노트북](../../src/notebooks/01-compare-airflow.ipynb)
 
 ![Jupyter에서 관측한 E01·E02·E03 기준 DAG 소요 시간](images/jupyter-baseline-durations.png)
 
@@ -123,7 +123,7 @@ E03은 외부 Kubernetes 노드를 사용합니다. 관측 시간에는 각 환�
 
 [소요 시간 샘플](data/reconciliation-50-samples.jsonl) ·
 [특이사항](data/reconciliation-50-exceptions.jsonl) ·
-[Jupyter 노트북](../src/notebooks/03-compare-reconciliation.ipynb)
+[Jupyter 노트북](../../src/notebooks/03-compare-reconciliation.ipynb)
 
 ## 추가 워크플로우 5회 반복 비교
 
@@ -134,7 +134,7 @@ E03은 외부 Kubernetes 노드를 사용합니다. 관측 시간에는 각 환�
 후반 로컬 보충 중에는 실행이 없는 기존 파일럿 컨테이너를 잠시 중지했습니다.
 
 [채택한 실행 ID 및 소요 시간 (JSONL)](data/workflow-five-runs.jsonl) ·
-[Jupyter 노트북](../src/notebooks/02-compare-workflows.ipynb)
+[Jupyter 노트북](../../src/notebooks/02-compare-workflows.ipynb)
 
 ### 회귀형 정산
 
@@ -299,7 +299,7 @@ Git-Sync로, 나머지 세 DAG는 GitOps가 관리하는 ConfigMap `pilot-e03-da
 `pilot-e03` 번들에 등록했습니다. DAG 프로세서와 태스크 Pod가 ConfigMap 및 로그 볼륨의 ARM64
 런타임을 사용했습니다. Argo CD에서 Airflow와 상위 애플리케이션 모두
 `Synced`, `Healthy` 상태를 확인했습니다.
-[클러스터 PR #423](https://github.com/jyje/cluster/pull/423) · [E03 설정](../deploy/kubernetes/e03-values.yaml)
+[클러스터 PR #423](https://github.com/jyje/cluster/pull/423) · [E03 설정](../../deploy/kubernetes/e03-values.yaml)
 
 | 실험 | 성공한 태스크 Pod | 관측 소요 시간 |
 | --- | ---: | --- |
@@ -318,7 +318,7 @@ Git-Sync로, 나머지 세 DAG는 GitOps가 관리하는 ConfigMap `pilot-e03-da
   태스크와 XCom을 보존했습니다. [클러스터 PR #425](https://github.com/jyje/cluster/pull/425)
 - 성공한 태스크 Pod 32개 중 `raspi-50`이 4개, `raspi-51`이 28개를
   실행했습니다. 이전 실패 Pod 4개는 `raspi-51`에서 실행됐습니다.
-  [태스크별 노드 배치](https://github.com/jyje/pilot-airflow-portability/blob/main/docs/e03-node-placement-ko.md)
+  [태스크별 노드 배치](e03-node-placement-ko.md)
 
 ConfigMap 등록 이전 기준 실행 `pilot-verify-1795494928`은 Git-Sync 커밋
 `6e7ccbb`을 사용했고, 서로 다른 태스크 Pod 3개에서 88.49초에

@@ -9,10 +9,10 @@ Adapted from `jyje/template-pilot-ai-python`. Read `AGENTS.md`, `GOAL.md`, and
 `PLAN.md` for scope and progress.
 
 1. Plan measurable cases in `PLAN.md` with one scoped work item per commit.
-2. Work in the Python 3.13 uv project in `src/`. Keep Airflow REST calls in
+2. Work in the Python 3.13 uv project in `src/`. Keep engine API calls in
    `pilot_kit/`, runnable Typer experiments in `scripts/`, executed comparisons
-   in `notebooks/`, and the shared DAG in `dags/`. Keep environment-specific
-   deployment files in `deploy/`.
+   in `notebooks/`, and engine definitions in `engines/<engine>/`. Keep
+   environment-specific deployment files in `deploy/`.
 3. Verify in three tiers. Run the offline checks from the `python-lint` skill,
    run repeated CLI experiments against authorized Airflow targets, and execute
    the notebook using the same run group. Record measured results and open

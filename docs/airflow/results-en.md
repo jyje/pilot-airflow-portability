@@ -47,7 +47,7 @@ All runs used `items=10000` and `shards=1` and returned `333283335000`.
 | E03 | `pilot-e03-current-baseline-20261126` | 54.844 s |
 
 Each duration is a single-run observation.
-[Comparison notebook](../src/notebooks/01-compare-airflow.ipynb)
+[Comparison notebook](../../src/notebooks/01-compare-airflow.ipynb)
 
 ![Jupyter comparison of observed baseline duration in E01, E02, and E03](images/jupyter-baseline-durations.png)
 
@@ -126,7 +126,7 @@ First-attempt successes are included regardless of duration.
 
 [Timing samples](data/reconciliation-50-samples.jsonl) ·
 [Exception log](data/reconciliation-50-exceptions.jsonl) ·
-[Jupyter notebook](../src/notebooks/03-compare-reconciliation.ipynb)
+[Jupyter notebook](../../src/notebooks/03-compare-reconciliation.ipynb)
 
 ## Five-run workflow comparisons
 
@@ -139,7 +139,7 @@ and Airflow start and end times. Later local replacements ran while unused
 pilot containers were temporarily stopped.
 
 [Accepted run IDs and timings (JSONL)](data/workflow-five-runs.jsonl) ·
-[Jupyter notebook](../src/notebooks/02-compare-workflows.ipynb)
+[Jupyter notebook](../../src/notebooks/02-compare-workflows.ipynb)
 
 ### Reconciliation loop
 
@@ -327,7 +327,7 @@ used the staged ARM64 runtimes on the logs volume. Argo CD reported both the
 Airflow and parent applications `Synced` and `Healthy` after the changes.
 [Rollout record](https://github.com/jyje/cluster/issues/407#issuecomment-7123043608)
 · [Cluster PR #423](https://github.com/jyje/cluster/pull/423)
-· [E03 overlay](../deploy/kubernetes/e03-values.yaml)
+· [E03 overlay](../../deploy/kubernetes/e03-values.yaml)
 
 | Experiment | Successful task Pods | Observed duration |
 | --- | ---: | ---: |
@@ -347,8 +347,8 @@ Airflow and parent applications `Synced` and `Healthy` after the changes.
   [Cluster PR #425](https://github.com/jyje/cluster/pull/425)
 - `raspi-50` ran 4 of the 32 successful task Pods and `raspi-51` ran 28.
   All four Pods from the failed attempts ran on `raspi-51`.
-  [Task-to-node tables (English)](https://github.com/jyje/pilot-airflow-portability/blob/main/docs/e03-node-placement-en.md)
-  · [태스크별 노드 배치 (한국어)](https://github.com/jyje/pilot-airflow-portability/blob/main/docs/e03-node-placement-ko.md)
+  [Task-to-node tables (English)](e03-node-placement-en.md)
+  · [태스크별 노드 배치 (한국어)](e03-node-placement-ko.md)
 
 ### Before ConfigMap registration
 

@@ -2,7 +2,7 @@
 
 [English](operations-en.md) / [한국어](operations-ko.md) / [시나리오별 실행기 동작](executors-ko.md)
 
-검증 범위와 완료 기록은 [진행 계획](../PLAN-en.md), 실제 실행 근거는 [검증 결과](results-ko.md)에서 확인할 수 있습니다.
+검증 범위와 완료 기록은 [진행 계획](../../PLAN-en.md), 실제 실행 근거는 [검증 결과](results-ko.md)에서 확인할 수 있습니다.
 
 ## 실험별 통과 기준
 
@@ -24,9 +24,9 @@ DAG는 `pilot_portability` 하나를 사용하고 입력은 `items=10000`, `shar
 DAG는 0부터 9,999까지 각 정수의 제곱을 합산합니다. 최종 XCom의 기댓값은
 `333283335000`입니다. Typer 스크립트는 Airflow 엔드포인트 한 곳에 DAG 실행을 한 번
 요청하고, 종료 상태와 결과값을 확인한 뒤 실행 ID를 기록합니다. 전체 실험은
-[README 검증 표](../README-ko.md#실험별-검증-현황)에서 확인합니다.
+[README 검증 표](../../README-ko.md#실험별-검증-현황)에서 확인합니다.
 
-모든 환경에서 [`src/dags/`](../src/dags/)의 같은 DAG를 사용합니다. 로컬 이미지는 DAG를 포함합니다. kind는 공식 `apache/airflow:3.4.0` 이미지를 쓰고 기준 DAG를 ConfigMap으로 마운트합니다. 외부 Airflow는 기존 설치 버전을 기록합니다.
+모든 환경에서 [`src/engines/airflow/`](../../src/engines/airflow/)의 같은 DAG를 사용합니다. 로컬 이미지는 DAG를 포함합니다. kind는 공식 `apache/airflow:3.4.0` 이미지를 쓰고 기준 DAG를 ConfigMap으로 마운트합니다. 외부 Airflow는 기존 설치 버전을 기록합니다.
 
 스크립트와 노트북은 `src/`에서 Python 3.13 uv 환경으로 실행합니다.
 API URL과 Bearer 토큰은 프로세스 환경 변수나 Git에서 제외된 저장소 루트의 `.env`에 둡니다.
@@ -102,9 +102,9 @@ CLI에서 실행할 경우 Chrome에서 트리거하는 단계 대신 `run --tar
 ## E02. 로컬 태스크 컨테이너
 
 같은 Dockerfile로 Airflow 이미지를 `pilot-airflow-portability:3.4.0-docker-tasks` 태그로
-빌드한 뒤 [`deploy/local/run-docker-task.sh`](../deploy/local/run-docker-task.sh)를
+빌드한 뒤 [`deploy/local/run-docker-task.sh`](../../deploy/local/run-docker-task.sh)를
 실행합니다. Airflow는 루프백 포트 8086에서 열립니다.
-[기준 DAG](../src/dags/portability.py)는 `PILOT_DOCKER_TASK_IMAGE`를 설정하면
+[기준 DAG](../../src/engines/airflow/portability.py)는 `PILOT_DOCKER_TASK_IMAGE`를 설정하면
 `partition`, 매핑된 각 `sum_squares`, `total`을 `DockerOperator(@task.docker)`로 실행합니다.
 기본 작업 이미지는 `python:3.13-slim`입니다. 태스크는 결과를 XCom으로 넘기고 실행 후
 작업 컨테이너를 제거합니다.
@@ -132,14 +132,14 @@ uv run --locked python scripts/experiment.py workflow mixed --target docker
 회귀형 정산은 `DockerOperator`로 작업을 실행합니다. Airflow의 반복 게이트는 종료 조건을
 임시 컨테이너에서 계산하고 결과에 따라 반복을 진행합니다. TypeScript, Go, JVM 태스크는
 Airflow가 시작한 프로세스의 루프백 중계기를 통해 기존 코디네이터 프로토콜로 통신합니다.
-[E02 실행기](../deploy/local/sdk-runtime.py)가 E02 서비스의 네트워크 네임스페이스에서
+[E02 실행기](../../deploy/local/sdk-runtime.py)가 E02 서비스의 네트워크 네임스페이스에서
 작업 컨테이너를 만들고 제거합니다.
 YAML 체인의 Bash와 Python 명령은 `DockerOperator`로 실행됩니다. 각 실행에서 API 결과와
 Docker 컨테이너 생명주기 이벤트를 함께 기록합니다.
 
 ## 선택 재현 환경 kind와 Airflow Helm
 
-전용 kind 클러스터를 만들고 [Kubernetes 설치 스크립트](../deploy/kubernetes/install.sh)로
+전용 kind 클러스터를 만들고 [Kubernetes 설치 스크립트](../../deploy/kubernetes/install.sh)로
 차트 `1.22.0`을 `KubernetesExecutor`와 함께 배포합니다. 스크립트는 기준 DAG의
 ConfigMap을 만들고 `portability.py`를 DAG 프로세서와 태스크 Pod에 단일 파일로
 마운트합니다. ConfigMap 디렉터리 전체를 마운트하면 Kubernetes가 만든 심볼릭
@@ -192,7 +192,7 @@ uv run --locked python scripts/experiment.py run --target kind --items 10000 --s
 E03은 기존 배포를 사용합니다. 공식 API는 등록된 DAG의 실행을 요청할 수 있습니다.
 기존 git-sync 소스는 `pilot_portability`를 제공합니다. `pilot-e03-dags` ConfigMap은
 `reconcile.py`, `settlement.min.mjs`, `chain.yaml`을 제공합니다.
-[E03 Helm 값 오버레이](../deploy/kubernetes/e03-values.yaml)는 DAG 프로세서와
+[E03 Helm 값 오버레이](../../deploy/kubernetes/e03-values.yaml)는 DAG 프로세서와
 Kubernetes 태스크 Pod에 세 파일을 마운트하고, 기존 로그 볼륨에 준비된 Node.js, Go,
 JVM 런타임을 연결합니다. 클러스터 저장소가 Helm 값과 ConfigMap을 정의하며, Argo CD가
 두 구성을 운영 환경에 동기화합니다. [GitOps 배포 PR](https://github.com/jyje/cluster/pull/423)
@@ -230,7 +230,7 @@ uv run --locked python scripts/experiment.py inspect --target kubernetes --run-i
 
 ## Jupyter로 결과 비교
 
-[비교 노트북](../src/notebooks/01-compare-airflow.ipynb)을 열고 환경별 기준 DAG 실행 ID 세 개를 입력합니다. 노트북에서 직접 지정하거나 Jupyter 실행 전에
+[비교 노트북](../../src/notebooks/01-compare-airflow.ipynb)을 열고 환경별 기준 DAG 실행 ID 세 개를 입력합니다. 노트북에서 직접 지정하거나 Jupyter 실행 전에
 `PILOT_LOCAL_RUN_ID` (E01), `PILOT_DOCKER_RUN_ID` (E02),
 `PILOT_KUBERNETES_RUN_ID` (E03)를 설정합니다. 각 Airflow API에서 기존 실행과 XCom 값을 조회합니다. 노트북 조회
 결과와 CLI 기록을 대조하고 다음 항목을 남깁니다.
@@ -305,7 +305,7 @@ TypeScript DAG 임포터는 이미지에 포함된 Node.js 22와
 
 ### 다국어 순차 DAG
 
-[`pilot_mixed_language_chain`](../src/dags/mixed/chain.yaml)의
+[`pilot_mixed_language_chain`](../../src/engines/airflow/mixed/chain.yaml)의
 한 실행에서 문자열을 언어 단계별로 이어서 전달합니다.
 최초 XCom은 `start`입니다. Python은 `start-python`, TypeScript는
 `start-python-typescript`를 넘기고, 나머지 단계도 자기 접미사를 덧붙입니다.
@@ -354,7 +354,7 @@ Python 루프와 TypeScript 정산의 로컬 실행 결과는
 첫 시도에 통과한 샘플이 5개가 될 때까지 부족한 회차를 보충합니다.
 
 `src/`에서 `PILOT_WORKFLOW_RUNS`에 [실행 목록](data/workflow-five-runs.jsonl)의
-절대 경로를 설정하고 [비교 노트북](../src/notebooks/02-compare-workflows.ipynb)을
+절대 경로를 설정하고 [비교 노트북](../../src/notebooks/02-compare-workflows.ipynb)을
 엽니다. 각 환경의 URL과 토큰을 설정합니다. E01에서 워크플로우마다 엔드포인트가
 다를 경우 해당 `AIRFLOW_LOCAL_<CASE>_URL`과 `AIRFLOW_LOCAL_<CASE>_TOKEN`을
 사용합니다. 노트북은 태스크 상태와 XCom을 검증하고 워크플로우별 그래프를 그립니다.

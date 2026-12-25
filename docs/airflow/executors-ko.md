@@ -13,16 +13,16 @@ Airflow를 어디에 배포하는지와 각 태스크의 작업이 어떤 단위
 
 | 시나리오 | 작업 환경 | Executor | Operator (TaskFlow) | 경로 |
 | --- | --- | --- | --- | --- |
-| 로컬 Docker, 태스크 프로세스 | 단일 호스트 | [`LocalExecutor`](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/executor/local.html) | [`PythonOperator(@task)`](https://airflow.apache.org/docs/apache-airflow/3.4.0/core-concepts/operators.html) | [`deploy/local/run.sh`](../deploy/local/run.sh) |
-| 로컬 Docker, 태스크 컨테이너 | 단일 호스트 | `LocalExecutor` | [`DockerOperator(@task.docker)`](https://airflow.apache.org/docs/apache-airflow-providers-docker/stable/_api/airflow/providers/docker/operators/docker/index.html) | [`deploy/local/run-docker-task.sh`](../deploy/local/run-docker-task.sh) |
-| kind + Helm | 로컬 단일 노드 Kubernetes | [`KubernetesExecutor`](https://airflow.apache.org/docs/apache-airflow-providers-cncf-kubernetes/stable/kubernetes_executor.html) | [`PythonOperator(@task)`](https://airflow.apache.org/docs/apache-airflow/3.4.0/core-concepts/operators.html) | [`deploy/kind/`](../deploy/kind/) |
-| 외부 Kubernetes의 기존 Airflow | 외부 Kubernetes 클러스터 | 기존 인스턴스 설정 | [`PythonOperator(@task)`](https://airflow.apache.org/docs/apache-airflow/3.4.0/core-concepts/operators.html) | [`src/scripts/experiment.py`](../src/scripts/experiment.py) |
+| 로컬 Docker, 태스크 프로세스 | 단일 호스트 | [`LocalExecutor`](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/executor/local.html) | [`PythonOperator(@task)`](https://airflow.apache.org/docs/apache-airflow/3.4.0/core-concepts/operators.html) | [`deploy/local/run.sh`](../../deploy/local/run.sh) |
+| 로컬 Docker, 태스크 컨테이너 | 단일 호스트 | `LocalExecutor` | [`DockerOperator(@task.docker)`](https://airflow.apache.org/docs/apache-airflow-providers-docker/stable/_api/airflow/providers/docker/operators/docker/index.html) | [`deploy/local/run-docker-task.sh`](../../deploy/local/run-docker-task.sh) |
+| kind + Helm | 로컬 단일 노드 Kubernetes | [`KubernetesExecutor`](https://airflow.apache.org/docs/apache-airflow-providers-cncf-kubernetes/stable/kubernetes_executor.html) | [`PythonOperator(@task)`](https://airflow.apache.org/docs/apache-airflow/3.4.0/core-concepts/operators.html) | [`deploy/kind/`](../../deploy/kind/) |
+| 외부 Kubernetes의 기존 Airflow | 외부 Kubernetes 클러스터 | 기존 인스턴스 설정 | [`PythonOperator(@task)`](https://airflow.apache.org/docs/apache-airflow/3.4.0/core-concepts/operators.html) | [`src/scripts/experiment.py`](../../src/scripts/experiment.py) |
 
-표는 Operator 이름으로 통일했습니다. TaskFlow 문법에서 `@task`는 `PythonOperator`에, `@task.docker`는 `DockerOperator`에 대응합니다. [기준 DAG](../src/dags/portability.py)는 `@task`를 사용합니다.
+표는 Operator 이름으로 통일했습니다. TaskFlow 문법에서 `@task`는 `PythonOperator`에, `@task.docker`는 `DockerOperator`에 대응합니다. [기준 DAG](../../src/engines/airflow/portability.py)는 `@task`를 사용합니다.
 
 태스크 컨테이너 시나리오는 같은 호스트에서 Docker 컨테이너 격리를 비교합니다.
 기존 로컬 프로세스 실행과 DAG 단계, 입력, 기댓값을 맞추고, 실행 ID와 태스크 컨테이너의
-이미지 및 ID를 기록합니다. kind는 [Helm values](../deploy/kubernetes/values.yaml)에 정의된 태스크별 Pod 방식을 사용합니다. 외부 환경에서는 이미 설치된 Airflow의 실제 Executor와 격리 단위를 기록합니다. [검증 계획](../PLAN-en.md)
+이미지 및 ID를 기록합니다. kind는 [Helm values](../../deploy/kubernetes/values.yaml)에 정의된 태스크별 Pod 방식을 사용합니다. 외부 환경에서는 이미 설치된 Airflow의 실제 Executor와 격리 단위를 기록합니다. [검증 계획](../../PLAN-en.md)
 
 ### 순차 실행과 다국어 태스크
 
@@ -36,7 +36,7 @@ Airflow를 어디에 배포하는지와 각 태스크의 작업이 어떤 단위
 
 ### Docker Engine에서 임시 컨테이너 실행
 
-[태스크 컨테이너 실행 스크립트](../deploy/local/run-docker-task.sh)는 기준 DAG의 `sum_squares` 태스크에 Python 전용 작업 이미지를 사용합니다. 인증이 필요한 Airflow UI를 루프백 포트 8086에 열고, 워커를 Docker Engine에 연결합니다. 컨테이너 생성·실행·삭제 결과는 [이슈 #2](https://github.com/jyje/pilot-airflow-portability/issues/2)에 기록했습니다.
+[태스크 컨테이너 실행 스크립트](../../deploy/local/run-docker-task.sh)는 기준 DAG의 `sum_squares` 태스크에 Python 전용 작업 이미지를 사용합니다. 인증이 필요한 Airflow UI를 루프백 포트 8086에 열고, 워커를 Docker Engine에 연결합니다. 컨테이너 생성·실행·삭제 결과는 [이슈 #2](https://github.com/jyje/pilot-airflow-portability/issues/2)에 기록했습니다.
 
 공식 Docker 프로바이더의 `DockerOperator`로 태스크마다 임시 컨테이너를 띄울 수
 있습니다. `LocalExecutor` 구성에서는 Airflow 워커 프로세스가 오퍼레이터를 실행합니다.
@@ -48,7 +48,7 @@ Airflow를 어디에 배포하는지와 각 태스크의 작업이 어떤 단위
 Airflow 워커에는 Docker 소켓이나 API 엔드포인트를 통한 Engine 접근이 필요합니다.
 호스트 Engine에 연결하면 작업용 컨테이너는 Airflow 컨테이너와 같은 Engine에서
 별도로 실행됩니다. 현재 파일럿의 로컬 실행 스크립트는 Docker 소켓을 마운트하지
-않습니다. [로컬 실행 스크립트](../deploy/local/run.sh) · [Docker 프로바이더 목록](https://airflow.apache.org/registry/providers/docker/)
+않습니다. [로컬 실행 스크립트](../../deploy/local/run.sh) · [Docker 프로바이더 목록](https://airflow.apache.org/registry/providers/docker/)
 
 ## 그 밖의 실행기
 

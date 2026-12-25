@@ -1046,7 +1046,7 @@ wheels = [
 ]
 
 [[package]]
-name = "pilot-airflow-portability"
+name = "pilot-workflows"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

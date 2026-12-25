@@ -14,17 +14,17 @@ the worker container runs inside that Pod.
 
 | Scenario | Work environment | Executor | Operator (TaskFlow) | Path |
 | --- | --- | --- | --- | --- |
-| Local Docker, task subprocess | Single host | [`LocalExecutor`](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/executor/local.html) | [`PythonOperator(@task)`](https://airflow.apache.org/docs/apache-airflow/3.4.0/core-concepts/operators.html) | [`deploy/local/run.sh`](../deploy/local/run.sh) |
-| Local Docker, task container | Single host | `LocalExecutor` | [`DockerOperator(@task.docker)`](https://airflow.apache.org/docs/apache-airflow-providers-docker/stable/_api/airflow/providers/docker/operators/docker/index.html) | [`deploy/local/run-docker-task.sh`](../deploy/local/run-docker-task.sh) |
-| kind + Helm | Local, single-node Kubernetes | [`KubernetesExecutor`](https://airflow.apache.org/docs/apache-airflow-providers-cncf-kubernetes/stable/kubernetes_executor.html) | [`PythonOperator(@task)`](https://airflow.apache.org/docs/apache-airflow/3.4.0/core-concepts/operators.html) | [`deploy/kind/`](../deploy/kind/) |
-| External Kubernetes, existing Airflow | External Kubernetes cluster | Instance configuration | [`PythonOperator(@task)`](https://airflow.apache.org/docs/apache-airflow/3.4.0/core-concepts/operators.html) | [`src/scripts/experiment.py`](../src/scripts/experiment.py) |
+| Local Docker, task subprocess | Single host | [`LocalExecutor`](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/executor/local.html) | [`PythonOperator(@task)`](https://airflow.apache.org/docs/apache-airflow/3.4.0/core-concepts/operators.html) | [`deploy/local/run.sh`](../../deploy/local/run.sh) |
+| Local Docker, task container | Single host | `LocalExecutor` | [`DockerOperator(@task.docker)`](https://airflow.apache.org/docs/apache-airflow-providers-docker/stable/_api/airflow/providers/docker/operators/docker/index.html) | [`deploy/local/run-docker-task.sh`](../../deploy/local/run-docker-task.sh) |
+| kind + Helm | Local, single-node Kubernetes | [`KubernetesExecutor`](https://airflow.apache.org/docs/apache-airflow-providers-cncf-kubernetes/stable/kubernetes_executor.html) | [`PythonOperator(@task)`](https://airflow.apache.org/docs/apache-airflow/3.4.0/core-concepts/operators.html) | [`deploy/kind/`](../../deploy/kind/) |
+| External Kubernetes, existing Airflow | External Kubernetes cluster | Instance configuration | [`PythonOperator(@task)`](https://airflow.apache.org/docs/apache-airflow/3.4.0/core-concepts/operators.html) | [`src/scripts/experiment.py`](../../src/scripts/experiment.py) |
 
-The table uses operator names. In TaskFlow syntax, `@task` corresponds to `PythonOperator` and `@task.docker` corresponds to `DockerOperator`. The [baseline DAG](../src/dags/portability.py) uses `@task`.
+The table uses operator names. In TaskFlow syntax, `@task` corresponds to `PythonOperator` and `@task.docker` corresponds to `DockerOperator`. The [baseline DAG](../../src/engines/airflow/portability.py) uses `@task`.
 
 The task-container scenario adds Docker container isolation on the same host.
 Compare it with the local subprocess run using the same DAG stages, input, and
 expected output. Record the run ID and the task container image and ID.
-kind uses the Pod-per-task model configured in the [Helm values](../deploy/kubernetes/values.yaml). The external scenario uses the installed Airflow instance. Record its effective executor and task isolation from that deployment. See the [verification plan](../PLAN-en.md).
+kind uses the Pod-per-task model configured in the [Helm values](../../deploy/kubernetes/values.yaml). The external scenario uses the installed Airflow instance. Record its effective executor and task isolation from that deployment. See the [verification plan](../../PLAN-en.md).
 
 ### Sequential and mixed-language tasks
 
@@ -40,7 +40,7 @@ between tasks across processes or Pods.
 
 ### Temporary containers with Docker Engine
 
-The [task-container launcher](../deploy/local/run-docker-task.sh) configures the baseline `sum_squares` task to use a Python-only workload image. It publishes the authenticated Airflow UI on loopback port 8086 and connects the Airflow worker to the Docker Engine. See [issue #2](https://github.com/jyje/pilot-airflow-portability/issues/2) for the observed container lifecycle.
+The [task-container launcher](../../deploy/local/run-docker-task.sh) configures the baseline `sum_squares` task to use a Python-only workload image. It publishes the authenticated Airflow UI on loopback port 8086 and connects the Airflow worker to the Docker Engine. See [issue #2](https://github.com/jyje/pilot-airflow-portability/issues/2) for the observed container lifecycle.
 
 Airflow supplies `DockerOperator` through the Docker provider. In a
 `LocalExecutor` deployment, the executor runs the operator in an Airflow
@@ -54,7 +54,7 @@ The Airflow worker needs access to that Engine through a Docker socket or API
 endpoint. If it connects to the host Engine, the task container runs alongside
 the Airflow container on that Engine. The pilot's local launcher currently
 runs the Airflow container without exposing a Docker socket to it.
-[Local launcher](../deploy/local/run.sh) · [Docker provider registry](https://airflow.apache.org/registry/providers/docker/)
+[Local launcher](../../deploy/local/run.sh) · [Docker provider registry](https://airflow.apache.org/registry/providers/docker/)
 
 ## Other executor options
 

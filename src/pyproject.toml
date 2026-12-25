@@ -1,7 +1,7 @@
 [project]
-name = "pilot-airflow-portability"
+name = "pilot-workflows"
 version = "0.1.0"
-description = "Compare one Airflow DAG across local, kind, and multi-node Kubernetes."
+description = "Compare Apache Airflow and Argo Workflows from basic to applied workflows."
 requires-python = ">=3.13,<3.14"
 dependencies = ["httpx>=0.28,<1", "python-dotenv>=1,<2", "typer>=0.16,<1"]
 
@@ -30,5 +30,5 @@ select = ["E", "F", "I", "B", "UP", "BLE", "RUF", "ISC", "TRY"]
 ignore = ["TRY003"]
 
 [tool.ty.src]
-# The DAG runs inside the Airflow image, where airflow.sdk is available.
-exclude = ["dags"]
+# Airflow DAGs run inside the Airflow image, where airflow.sdk is available.
+exclude = ["dags", "engines/airflow"]

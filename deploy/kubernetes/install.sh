@@ -6,7 +6,7 @@ shift
 namespace="${PILOT_NAMESPACE:-airflow-pilot}"
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 root=$(cd -- "$here/../.." && pwd)
-dag_file="${PILOT_DAG_FILE:-$root/src/dags/portability.py}"
+dag_file="${PILOT_DAG_FILE:-$root/src/engines/airflow/portability.py}"
 if [[ ! -f "$dag_file" || ! -r "$dag_file" ]]; then
     printf 'Cannot read the baseline DAG file: %s\n' "$dag_file" >&2
     exit 1

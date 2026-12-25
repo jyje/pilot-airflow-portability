@@ -7,11 +7,14 @@ Read the [pilot-workflow skill](.claude/skills/pilot-workflow/SKILL.md) and
 
 - Use Python 3.13 and run uv commands from `src/`. Run the
   [Python checks](.claude/skills/python-lint/SKILL.md) for Python changes.
-- Keep the shared DAG in `src/dags/` and the Airflow REST client in
+- Keep engine definitions in `src/engines/<engine>/` and engine API clients in
   `src/pilot_kit/`. Keep experiment entry points in `src/scripts/` and
   comparative notebooks in `src/notebooks/`.
+- `src/dags/portability.py` is a copy for the cluster's Airflow git-sync. Edit
+  `src/engines/airflow/portability.py` and copy it over.
 - Keep deployment files for local Compose, kind, and multi-node Kubernetes in
-  `deploy/`. Use the shared DAG image across environments.
+  `deploy/`. Use the same workload images across engines and environments.
+- Keep engine-specific guides and results in `docs/<engine>/`.
 - Write code and documentation in English by default. Update Korean README and
   guide twins alongside the English source. Use the
   [centered README skill](.claude/skills/centered-readme/SKILL.md).

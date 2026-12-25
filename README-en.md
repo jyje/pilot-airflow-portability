@@ -1,13 +1,15 @@
 <div align="center">
 
-# jyje/pilot-airflow-portability
+# jyje/pilot-workflows
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/apache/airflow-site/main/landing-pages/site/static/images/airflow-logo-dark.svg">
   <img width="220" src="https://raw.githubusercontent.com/apache/airflow-site/main/landing-pages/site/static/images/airflow-logo.svg" alt="Apache Airflow">
 </picture>
+&nbsp;+&nbsp;
+<img height="96" src="https://raw.githubusercontent.com/cncf/artwork/main/projects/argo/icon/color/argo-icon-color.svg" alt="Argo Workflows">
 
-🚀 A pilot project to verify Airflow DAG portability across local Docker and external Kubernetes.
+🚀 A pilot project to compare workflow engines, Apache Airflow and Argo Workflows, from the basics to applied cases.
 
 [English](README-en.md) / [한국어](README-ko.md)
 
@@ -15,12 +17,43 @@
 
 ## Start here
 
-- [Deployment and verification guide](docs/operations-en.md) for the environment setup, experiment input, and pass criteria.
-- [E03 task Pod placement](docs/e03-node-placement-en.md).
-- [Plan](PLAN-en.md) for the verification scope and completion record.
-- [Experiment script](src/scripts/experiment.py) and [comparison notebook](src/notebooks/01-compare-airflow.ipynb).
+- [Goal](GOAL-en.md) and [plan](PLAN-en.md) for the comparison scope, fairness rules, and progress.
+- [Airflow DAGs](src/engines/airflow/) and the [experiment script](src/scripts/experiment.py).
+- [Airflow deployment and verification guide](docs/airflow/operations-en.md) and [results](docs/airflow/results-en.md).
 
-## Execution scenarios
+## Comparison status
+
+Both engines run the same input on the same Kubernetes cluster, one Pod per task.
+A result passes when the final values match.
+
+### Basics
+
+| Experiment | What it compares | Airflow | Argo Workflows |
+| --- | --- | --- | --- |
+| Baseline | Passing values, fan-out and fan-in | Pass | Planned |
+| Reconciliation loop | Repeating until a condition holds | Pass | Planned |
+| TypeScript settlement | Branching and skipped tasks | Pass | Planned |
+| Mixed-language chain | One runtime per language | Pass | Planned |
+
+The Airflow column refers to the recorded E03 runs. The side-by-side measurement has not started.
+
+### Applied
+
+| Experiment | What it compares | Airflow | Argo Workflows |
+| --- | --- | --- | --- |
+| On-demand pipeline | Submitting a new definition per request | Planned | Planned |
+| Failure recovery | Resuming after a Pod is killed | Planned | Planned |
+| Large data | Passing files between tasks | Planned | Planned |
+| Wide fan-out | Many parallel tasks under a limit | Planned | Planned |
+| Operations | Schedules, backfills, and approvals | Planned | Planned |
+
+## Airflow portability results
+
+The first phase ran one set of Airflow DAGs in three environments. The repository at that point is tagged
+[`airflow-portability-v1`](https://github.com/jyje/pilot-airflow-portability/tree/airflow-portability-v1).
+See also the [E03 task Pod placement](docs/airflow/e03-node-placement-en.md) and the [comparison notebook](src/notebooks/01-compare-airflow.ipynb).
+
+### Execution scenarios
 
 | Scenario | Work environment | Executor | Operator (TaskFlow) |
 | --- | --- | --- | --- |
@@ -30,7 +63,7 @@
 
 Operator examples describe the baseline. [kind with Helm](deploy/kind/) is an optional reproduction environment outside the verification matrix.
 
-## Verification matrix
+### Verification matrix
 
 Run each of the four experiments once in each environment. A pass records the run ID, every expected task outcome, the result, and execution isolation.
 
@@ -43,6 +76,6 @@ Run each of the four experiments once in each environment. A pass records the ru
 
 All twelve experiment and environment combinations passed.
 
-[Verification results and run evidence](docs/results-en.md)
+[Verification results and run evidence](docs/airflow/results-en.md)
 
-[Executor and isolation guide](docs/executors-en.md)
+[Executor and isolation guide](docs/airflow/executors-en.md)
